@@ -22,20 +22,21 @@ Coverage in v1: everything in the extension (Windows, HRESULT, NTSTATUS, blue sc
 
 The installers are built for you by GitHub Actions in the hexplain repository. It is free for public repositories. You do not need a Mac or Linux computer.
 
-1. Open the pull request for the desktop app in github.com/hexplain-dev/hexplain and look at the **Checks** section. When the **Desktop app** checks are green, the installers are built.
+1. Open the pull request for the desktop app in github.com/hexplain-dev/hexplain and look at the **Checks** section. When the **Desktop app** checks are green, the Windows and Linux installers are built. Mac installers are built separately by the **Desktop app (Mac)** workflow (see Part 2), because GitHub's Mac machines are not always available.
 2. To try them before merging: on the pull request, click **Checks**, then **Desktop app** on the left, then scroll to **Artifacts** at the bottom of the summary. Download `hexplain-Windows`, `hexplain-macOS` or `hexplain-Linux` (each is a zip file with the installers inside).
 3. When you are happy, click **Merge pull request** on the pull request.
 
-**Demo videos.** Every build also opens the finished app on Windows, macOS and Linux, clicks through the main features and records a video. This doubles as a check that the app starts on each system. The videos are under **Artifacts** as `demo-video-Windows`, `demo-video-macOS` and `demo-video-Linux`, and also in a private draft release called "Demo videos" on the Releases page.
+**Demo videos.** Every build also opens the finished app on Windows, macOS and Linux, clicks through the main features and records a video. This doubles as a check that the app starts on each system. The videos are under **Artifacts** as `demo-video-Windows` and `demo-video-Linux` (the Mac one comes from the separate Desktop app (Mac) workflow), and also in a private draft release called "Demo videos" on the Releases page.
 
 ## Part 2: Publishing a release that people can download
 
 1. In the repository, click the **Actions** tab.
 2. On the left, click **Desktop app**.
 3. Click **Run workflow** (right side), keep the branch as `main`, tick **Create a draft release with the installers**, and click the green **Run workflow** button.
-4. Wait for it to finish (about 10 to 20 minutes, the Mac build is the slowest).
-5. Click the **Code** tab, then **Releases** on the right side. You will see a draft called "Hexplain desktop 1.0.0".
-6. Click the pencil (edit) icon, check the files are attached, and click **Publish release**.
+4. Wait for it to finish (about 10 minutes).
+5. For the Mac files: on the left click **Desktop app (Mac)**, then **Run workflow**, then the green **Run workflow** button. It adds the two .dmg files to the same draft. If GitHub has no Mac machine free, it waits and may give up after a while. Just run it again later.
+6. Click the **Code** tab, then **Releases** on the right side. You will see a draft called "Hexplain desktop 1.0.0".
+7. Click the pencil (edit) icon, check the files are attached, and click **Publish release**.
 
 The download page link to share is then: `https://github.com/hexplain-dev/hexplain/releases/latest`
 
