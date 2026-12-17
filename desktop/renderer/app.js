@@ -106,7 +106,8 @@
 
   function entryTitle(e, d) {
     if (d.event) return d.event.name;
-    if (d.codes.length) return d.codes[0].name;
+    const known = d.codes.find((r) => !r.generic);
+    if (known) return known.name;
     return e.message.slice(0, 140);
   }
 
