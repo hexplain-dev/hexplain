@@ -1,0 +1,38 @@
+name: Request a missing error code
+description: Ask for an error code Hexplain does not know yet.
+title: "Missing code: "
+labels: ["missing-code"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping Hexplain grow. This issue is public, so please do not paste anything private (names, emails, tenant IDs, IP addresses, or full logs).
+  - type: input
+    id: code
+    attributes:
+      label: Error code
+      description: The code exactly as you saw it.
+      placeholder: "0x80070005, AADSTS50076, 550 5.7.1, -2016281112"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you see it?
+      options:
+        - Windows or Windows Update
+        - Microsoft 365 or Entra sign-in
+        - Intune or Autopilot
+        - Email bounce (NDR)
+        - Blue screen
+        - Office or activation
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: What were you doing? (optional)
+      description: A sentence or two helps me write a useful explanation. No private details, please.
+    validations:
+      required: false
