@@ -56,13 +56,15 @@ jobs:
         include:
           - os: windows-latest
             target: --win
-          # Intel Mac runner: GitHub reports long queues for Apple Silicon (arm64) runners.
-          # It still builds both the Apple Silicon and Intel .dmg files.
-          - os: macos-15-intel
+          # GitHub's Mac runners are sometimes unavailable ("not acquired by Runner"). That should not
+          # mark the whole run as failed, so the Mac job is allowed to fail. Check its result separately.
+          - os: macos-latest
             target: --mac
+            optional: true
           - os: ubuntu-latest
             target: --linux
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.optional == true }}
     permissions:
       contents: write
     env:

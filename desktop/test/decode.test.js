@@ -52,3 +52,7 @@ test("no em dashes in any explanation", () => {
     assert.ok(!fs.readFileSync(require("path").join(__dirname, "..", f), "utf8").includes("\u2014"), f);
   }
 });
+test("log entry with only a category-level code is not counted as explained", () => {
+  const d = H.decodeLogEntry({ source: "windows", provider: "Some-Unknown-Provider", id: 9999, message: "Failed with 0x80070079" });
+  assert.equal(d.explained, false);
+});

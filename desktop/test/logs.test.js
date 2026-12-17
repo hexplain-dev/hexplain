@@ -41,3 +41,6 @@ test("scan runs on this platform without throwing", async () => {
   const r = await L.scan({ days: 1 });
   assert.ok(Array.isArray(r.entries));
 });
+test("successful NTLM checks (4776 status 0) are skipped", () => {
+  assert.match(L.windowsEventScript(7, false, true), /\$e\.Id -eq 4776/);
+});

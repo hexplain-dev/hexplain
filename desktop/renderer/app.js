@@ -120,7 +120,7 @@
     const frag = document.createDocumentFragment();
     for (const item of lastScan.items) {
       const { e, d } = item;
-      const has = !!(d.event || d.codes.length);
+      const has = d.explained;
       if (has) explained++;
       if (onlyExplained && !has) continue;
       if (f && (e.app + " " + e.provider + " " + e.message + " " + (e.id || "") + " " + entryTitle(e, d)).toLowerCase().indexOf(f) < 0) continue;
@@ -185,7 +185,7 @@
     if (!lastScan) return "";
     const lines = ["Hexplain scan report", "Generated " + new Date().toLocaleString() + " on " + info.platform, ""];
     for (const { e, d } of lastScan.items) {
-      if (!(d.event || d.codes.length)) continue;
+      if (!d.explained) continue;
       lines.push("[" + (e.time || "") + "] " + (e.source === "windows" ? e.log + " / " + e.provider + " / " + e.id : e.app));
       if (d.event) lines.push("  " + d.event.name + ": " + d.event.summary);
       for (const r of d.codes) lines.push("  " + r.code + " " + r.name + ": " + r.summary);

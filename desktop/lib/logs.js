@@ -61,6 +61,8 @@ foreach($log in @(${logs})){
       $ev=Get-WinEvent -FilterHashtable @{LogName=$log;Level=@(${levels});StartTime=$start} -MaxEvents 400 -ErrorAction Stop
     }
     foreach($e in $ev){
+      # 4776 is logged for every NTLM credential check. Status 0 means it succeeded, so it is not a problem.
+      if($e.Id -eq 4776 -and $e.Properties.Count -gt 3 -and [int64]$e.Properties[3].Value -eq 0){ continue }
       $m=$e.Message; if(-not $m){ $m=($e.Properties | ForEach-Object { $_.Value }) -join ' ' }
       [void]$out.Add([pscustomobject]@{log=$log;time=$e.TimeCreated.ToString('o');provider=$e.ProviderName;id=$e.Id;level=$e.LevelDisplayName;message=[string]$m})
     }

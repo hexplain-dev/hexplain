@@ -270,7 +270,7 @@
 
   /**
    * Decode one log entry from a scan: {source, provider, id, message, ...}.
-   * Returns {event, codes}: the explanation of the event itself (if known) and of any codes in its text.
+   * Returns {event, codes, explained}: the explanation of the event itself (if known) and of any codes in its text.
    */
   function decodeLogEntry(entry) {
     let event = null;
@@ -279,7 +279,8 @@
     }
     const text = [entry.app || "", entry.message || ""].join(" ");
     const codes = decode(text, { product: entry.product || "any" }).filter((r) => !event || r.name !== event.name);
-    return { event: event, codes: codes };
+    // Only a known event or a specific code counts as explained. A code we only know the category of does not.
+    return { event: event, codes: codes, explained: !!event || codes.some((r) => !r.generic) };
   }
 
   /** Plain text for a ticket or chat message. mode is "user" or "tech". */
