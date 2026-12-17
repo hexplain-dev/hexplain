@@ -1,0 +1,103 @@
+# Builds the Hexplain desktop installers on GitHub's free runners (free for public repositories).
+#   Pull requests that touch desktop/: run tests, build all installers, attach them to the run as artifacts.
+#   Run workflow button (Actions tab): build on demand. Tick "Create a draft release" to also make a
+#   DRAFT GitHub release named after the version in desktop/package.json. Publish it by hand after checking.
+#   Pushing a tag like desktop-v1.0.0 does the same as the release tick box.
+# Installers are not code signed yet (no certificate costs). See desktop/GUIDE.md for what users will see.
+name: Desktop app
+
+on:
+  pull_request:
+    paths: ["desktop/**", ".github/workflows/desktop.yml"]
+  push:
+    tags: ["desktop-v*"]
+  workflow_dispatch:
+    inputs:
+      make_release:
+        description: Create a draft release with the installers
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: desktop
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+          - os: macos-latest
+            target: --mac
+          - os: ubuntu-latest
+            target: --linux
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Tools for the .rpm package
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - run: npm ci
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hexplain-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.msi
+            desktop/release/*.dmg
+            desktop/release/*.AppImage
+            desktop/release/*.deb
+            desktop/release/*.rpm
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/desktop-v') || (github.event_name == 'workflow_dispatch' && inputs.make_release)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - name: Create a draft release (publish it by hand after checking)
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./desktop/package.json').version")
+          TAG="desktop-v$VERSION"
+          cd out
+          sha256sum * > SHA256SUMS.txt
+          gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+            --title "Hexplain desktop $VERSION" \
+            --notes "Installers for Windows (.exe, .msi), macOS (.dmg for Apple Silicon and Intel) and Linux (.AppImage, .deb, .rpm). They are not code signed yet, so Windows and macOS show a warning the first time. SHA256SUMS.txt lists the checksums."

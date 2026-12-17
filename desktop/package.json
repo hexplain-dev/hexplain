@@ -1,0 +1,143 @@
+{
+  "name": "hexplain-desktop",
+  "productName": "Hexplain",
+  "version": "1.0.0",
+  "description": "Explains Windows, Microsoft 365, QuickBooks and other error codes, with steps for end users and IT support.",
+  "author": {
+    "name": "Hexplain",
+    "email": "hexplain-dev@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "homepage": "https://github.com/hexplain-dev/hexplain",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "sync-engine": "node scripts/sync-engine.js",
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "dev.hexplain.desktop",
+    "productName": "Hexplain",
+    "copyright": "Copyright 2026 Hexplain",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "lib/**",
+      "data/**",
+      "shared/**",
+      "package.json"
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "artifactName": "Hexplain-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hexplain"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Hexplain"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Hexplain ${version}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Hexplain <hexplain-dev@users.noreply.github.com>",
+      "synopsis": "Explains error codes and shows how to fix them",
+      "description": "Hexplain explains Windows, Microsoft 365, Outlook, browser, QuickBooks and crash report errors, with steps for end users and IT support.",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hexplain-dev/hexplain.git"
+  },
+  "desktopName": "hexplain-desktop.desktop"
+}
