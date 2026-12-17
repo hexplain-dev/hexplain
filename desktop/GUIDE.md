@@ -26,6 +26,8 @@ The installers are built for you by GitHub Actions in the hexplain repository. I
 2. To try them before merging: on the pull request, click **Checks**, then **Desktop app** on the left, then scroll to **Artifacts** at the bottom of the summary. Download `hexplain-Windows`, `hexplain-macOS` or `hexplain-Linux` (each is a zip file with the installers inside).
 3. When you are happy, click **Merge pull request** on the pull request.
 
+**Demo videos.** Every build also opens the finished app on Windows, macOS and Linux, clicks through the main features and records a video. This doubles as a check that the app starts on each system. The videos are under **Artifacts** as `demo-video-Windows`, `demo-video-macOS` and `demo-video-Linux`, and also in a private draft release called "Demo videos" on the Releases page.
+
 ## Part 2: Publishing a release that people can download
 
 1. In the repository, click the **Actions** tab.

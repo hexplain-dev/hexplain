@@ -22,7 +22,9 @@
   },
   "devDependencies": {
     "electron": "45.8.1",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.66.0"
   },
   "build": {
     "appId": "dev.hexplain.desktop",
