@@ -56,7 +56,9 @@ jobs:
         include:
           - os: windows-latest
             target: --win
-          - os: macos-latest
+          # Intel Mac runner: GitHub reports long queues for Apple Silicon (arm64) runners.
+          # It still builds both the Apple Silicon and Intel .dmg files.
+          - os: macos-15-intel
             target: --mac
           - os: ubuntu-latest
             target: --linux
