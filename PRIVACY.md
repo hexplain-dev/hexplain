@@ -1,6 +1,6 @@
 # Hexplain privacy policy
 
-Last updated: December 17, 2026
+Last updated: December 23, 2026
 
 Hexplain is a browser extension for Chrome, Microsoft Edge, Firefox, and Brave that explains IT error codes. It is built to work entirely on your own computer.
 
@@ -13,6 +13,7 @@ Nothing. Hexplain does not collect, store, transmit, sell, or share any personal
 - When you open the popup, use the right-click menu, or turn on automatic mode, Hexplain reads the text of the page in your browser to find known error codes. This happens locally. The text never leaves your device.
 - The error code database ships inside the extension.
 - Hexplain stores one setting (whether automatic mode is on) using your browser's built-in extension storage, which your browser may sync to your own browser account.
+- Hexplain keeps a short list of the last codes you looked up (up to 20) so you can reopen them from the popup. This list is stored only in your browser on this computer, is never synced or sent anywhere, and you can delete it at any time with the Clear button under Recent codes.
 - The "Copy ticket note" button writes text to your clipboard only when you click it.
 - The "Official docs" link opens a vendor documentation page (such as Microsoft Learn) in a new tab. That site's own privacy policy applies there.
 
